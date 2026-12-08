@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ImageLab | Xử lý ảnh số</title>
+  <link rel="stylesheet" href="{{ url_for('static',filename='css/style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">▧</div><div><b>ImageLab</b><small>Xử lý ảnh số</small></div></div>
+    <nav>
+      <button class="nav-item active" data-page="home">⌂ <span>Trang chủ</span></button>
+      <button class="nav-item" data-page="process">⚙ <span>Xử lý ảnh</span></button>
+      <button class="nav-item" data-page="analysis">▥ <span>Phân tích Fourier</span></button>
+      <button class="nav-item" data-page="compare">▣ <span>So sánh kết quả</span></button>
+      <button class="nav-item" data-page="stats">▤ <span>Thống kê & Đánh giá</span></button>
+      <button class="nav-item" data-page="defense">✓ <span>Minh chứng bảo vệ</span></button>
+      <button class="nav-item" data-page="history">◷ <span>Lịch sử & Báo cáo</span></button>
+      <button class="nav-item" data-page="about">ⓘ <span>Giới thiệu</span></button>
+    </nav>
+    <div class="sidebar-note"><span>✦</span><b>Xử lý ảnh thông minh</b><small>Nâng tầm chất lượng hình ảnh</small></div>
+    <div class="side-foot">IMAGE PROCESSING WORKSPACE</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">IMAGE PROCESSING WORKSPACE</div><h1>Nâng cao chất lượng ảnh bằng lọc trong miền tần số</h1>
+      <p>Cài đặt biến đổi Fourier, áp dụng bộ lọc thông thấp và biến đổi ngược; kết hợp lọc trung bình trong miền không gian để so sánh.</p></div>
+      <div class="top-mark">◈</div>
+    </header>
+
+    <section class="page active" id="page-home">
+      <div class="welcome-row"><div><h2>Không gian xử lý ảnh</h2><p class="muted">Tải ảnh, lựa chọn thuật toán và đánh giá chất lượng sau xử lý.</p></div><span class="status-pill">● Hệ thống sẵn sàng</span></div>
+      <div class="workspace-grid">
+        <section class="panel upload-panel">
+          <div class="panel-title"><span class="title-icon">↥</span><div><h3>Ảnh đầu vào</h3><small>Kéo thả hoặc chọn ảnh từ thiết bị</small></div></div>
+          <label class="dropzone" id="dropzone"><input type="file" id="fileInput" accept=".png,.jpg,.jpeg,.webp,.bmp">
+            <div class="upload-symbol">⇧</div><b>Chọn ảnh để tải lên</b><small>PNG, JPG, JPEG, WEBP, BMP · Tối đa 20MB</small>
+          </label>
+          <div class="or-line"><span>HOẶC CHỌN ẢNH MẪU</span></div>
+          <div class="sample-grid">
+            <button class="sample" data-sample="landscape.png"><span class="sample-thumb landscape"></span><small>Phong cảnh</small></button>
+            <button class="sample" data-sample="city.png"><span class="sample-thumb city"></span><small>Thành phố</small></button>
+            <button class="sample" data-sample="flower.png"><span class="sample-thumb flower"></span><small>Hoa</small></button>
+            <button class="sample" data-sample="texture.png"><span class="sample-thumb texture"></span><small>Nhiễu / vân</small></button>
+          </div>
+          <div class="selected-file" id="selectedFile">Chưa có ảnh được chọn</div>
+          <div class="section-mini-title">TẠO NHIỄU (TÙY CHỌN)</div>
+          <div class="form-row"><label for="noiseType">Loại nhiễu</label><select id="noiseType"><option value="none">Không thêm nhiễu</option><option value="gaussian">Gaussian</option><option value="saltpepper">Salt & Pepper</option></select></div>
+          <div class="form-row"><label for="noiseAmount">Mức nhiễu</label><input type="range" id="noiseAmount" min="0.01" max="0.2" step="0.01" value="0.05"><output id="noiseValue">0.05</output></div>
+        </section>
+
+        <section class="panel controls-panel">
+          <div class="tabs"><button class="tab active" data-method-tab="frequency">⌁ Lọc miền tần số</button><button class="tab" data-method-tab="spatial">▧ Lọc miền không gian</button></div>
+          <div id="frequencyControls">
+            <h3>Bộ lọc thông thấp</h3>
+            <div class="filter-options">
+              <label class="filter-option active"><input type="radio" name="method" value="ideal"><b>Ideal</b><small>Lý tưởng</small></label>
+              <label class="filter-option"><input type="radio" name="method" value="gaussian" checked><b>Gaussian</b><small>Êm, ít rung</small></label>
+              <label class="filter-option"><input type="radio" name="method" value="butterworth"><b>Butterworth</b><small>Điều chỉnh độ dốc</small></label>
+            </div>
+            <div class="form-row range-row"><label for="d0">D₀ (bán kính cắt)</label><input type="range" id="d0" min="5" max="120" value="40"><output id="d0Value">40</output></div>
+            <div class="form-row range-row"><label for="order">Bậc lọc (n)</label><input type="range" id="order" min="1" max="6" value="2"><output id="orderValue">2</output></div>
+            <p class="helper">D₀ nhỏ làm mượt mạnh hơn; D₀ lớn giữ lại nhiều thành phần tần số cao hơn.</p>
+          </div>
+          <div id="spatialControls" hidden>
+            <h3>Bộ lọc trung bình</h3>
+            <div class="filter-options two">
+              <label class="filter-option active"><input type="radio" name="kernel" value="3" checked><b>3 × 3</b><small>Làm mượt nhẹ</small></label>
+              <label class="filter-option"><input type="radio" name="kernel" value="5"><b>5 × 5</b><small>Làm mượt mạnh</small></label>
+            </div>
+            <p class="helper">Bộ lọc trung bình thay mỗi điểm ảnh bằng trung bình cộng các điểm ảnh trong vùng lân cận.</p>
+          </div>
+          <button class="primary-btn" id="processBtn">▶　Xử lý ảnh</button>
+          <button class="outline-btn full" id="batchBtn">Chạy thử nghiệm hàng loạt</button>
+          <div id="processMessage" class="message"></div>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="preview-heading"><h3>Kết quả xử lý</h3><span class="muted" id="imageDimensions">Chưa có ảnh</span></div>
+          <div class="image-trio">
+            <div class="image-card"><div class="image-label">1. ẢNH GỐC – CHƯA NHIỄU</div><div class="image-stage" id="inputStage"><div class="empty-state">Ảnh mẫu ban đầu được giữ nguyên</div></div><p class="image-note">Ảnh tham chiếu ban đầu, không bị thay đổi trong quá trình xử lý.</p></div>
+            <div class="image-card"><div class="image-label">2. ẢNH SAU KHI TẠO NHIỄU</div><div class="image-stage" id="noiseStage"><div class="empty-state">Chọn loại nhiễu rồi nhấn Xử lý ảnh</div></div><p class="image-note">Bản sao của ảnh gốc sau khi thêm nhiễu Gaussian hoặc Salt &amp; Pepper.</p></div>
+            <div class="image-card"><div class="image-label">3. ẢNH SAU KHI LỌC</div><div class="image-stage" id="outputStage"><div class="empty-state">Kết quả lọc sẽ hiển thị tại đây</div></div><p class="image-note" id="outputDescription">Ảnh nhiễu được đưa qua bộ lọc đã chọn.</p></div>
+          </div>
+          <div class="preview-actions"><a class="text-link" id="downloadResult" href="#" download hidden>↓ Tải ảnh kết quả</a><span id="methodSummary" class="muted">Chưa thực hiện xử lý</span></div>
+        </section>
+      </div>
+      <div class="bottom-grid">
+        <section class="panel metric-panel"><div class="panel-heading"><h3>▥　Kết quả định lượng</h3><span class="muted">Sau lần xử lý gần nhất</span></div>
+          <div class="metric-grid">
+            <div class="metric-card"><small>PSNR</small><strong id="mPsnr">—</strong><em>dB</em></div>
+            <div class="metric-card"><small>SSIM</small><strong id="mSsim">—</strong><em>/ 1</em></div>
+            <div class="metric-card"><small>Độ lệch chuẩn</small><strong id="mStd">—</strong><em>σ</em></div>
+            <div class="metric-card"><small>Độ sắc nét Laplacian</small><strong id="mLap">—</strong><em>variance</em></div>
+          </div>
+        </section>
+        <section class="panel conclusion-panel"><div class="panel-heading"><h3>✦　Nhận xét kết quả</h3></div><p id="conclusion">Sau khi xử lý, hệ thống sẽ hiển thị nhận xét dựa trên các chỉ số và phương pháp đã chọn.</p><div class="note-box">Lưu ý: PSNR và SSIM được tính so với ảnh sạch ban đầu. Khi không thêm nhiễu, đây là phép đo mức thay đổi so với ảnh gốc, không phải đánh giá tuyệt đối chất lượng cảm nhận.</div></section>
+      </div>
+    </section>
+
+    <section class="page" id="page-process"><div class="page-heading"><div><h2>Xử lý ảnh</h2><p class="muted">Thiết lập thuật toán, tham số và thực hiện xử lý trên ảnh đầu vào.</p></div></div><div class="panel"><h3>Quy trình xử lý</h3><div class="steps"><div>01 <b>Chọn ảnh</b><small>Tải ảnh hoặc ảnh mẫu</small></div><div>02 <b>Chọn thuật toán</b><small>Fourier / Trung bình</small></div><div>03 <b>Thiết lập tham số</b><small>D₀, bậc lọc, kernel</small></div><div>04 <b>Thực thi</b><small>Xem ảnh và chỉ số</small></div></div><p class="muted">Các điều khiển xử lý nằm tại Trang chủ. Kết quả được lưu tự động vào lịch sử trên trình duyệt máy chủ.</p><button class="primary-btn" data-go="home">Đi tới không gian xử lý</button></div></section>
+
+    <section class="page" id="page-analysis"><div class="page-heading"><div><h2>Phân tích Fourier</h2><p class="muted">Quan sát phổ biên độ và mặt nạ bộ lọc của lần xử lý gần nhất.</p></div></div><div class="analysis-grid"><div class="panel"><h3>Phổ biên độ Fourier</h3><div class="analysis-image" id="spectrumStage">Chưa có dữ liệu phổ. Hãy xử lý ảnh bằng bộ lọc miền tần số.</div></div><div class="panel"><h3>Mặt nạ bộ lọc</h3><div class="analysis-image" id="maskStage">Mặt nạ sẽ hiển thị sau khi xử lý.</div></div></div><div class="panel method-explain"><h3>Quy trình biến đổi</h3><div class="formula-flow"><span>Ảnh đầu vào</span><b>→</b><span>DFT 2D</span><b>→</b><span>Dịch phổ</span><b>→</b><span>Nhân mặt nạ</span><b>→</b><span>IDFT</span><b>→</b><span>Ảnh kết quả</span></div><p class="muted">Phổ được hiển thị theo thang log để quan sát các thành phần tần số. Mặt nạ thể hiện vùng tần số được giữ lại bởi bộ lọc thông thấp.</p></div></section>
+
+    <section class="page" id="page-compare"><div class="page-heading"><div><h2>So sánh kết quả</h2><p class="muted">Đối chiếu ảnh đầu vào, ảnh sau xử lý và các phương pháp.</p></div></div><div class="panel"><h3>So sánh trực quan theo 3 giai đoạn</h3><div class="compare-trio"><div><h4>1. Ảnh gốc – chưa nhiễu</h4><div class="compare-stage" id="compareInput">Chưa có ảnh</div></div><div><h4>2. Ảnh đã tạo nhiễu</h4><div class="compare-stage" id="compareNoise">Chưa tạo nhiễu</div></div><div><h4>3. Ảnh sau bộ lọc</h4><div class="compare-stage" id="compareOutput">Chưa có kết quả</div></div></div></div><div class="panel"><h3>So sánh nhiều thuật toán</h3><p class="muted">Sử dụng nút “Chạy thử nghiệm hàng loạt” để tổng hợp các bộ lọc và tham số D₀.</p><div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>Tham số</th><th>PSNR (dB)</th><th>SSIM</th><th>Độ lệch chuẩn</th><th>Laplacian</th></tr></thead><tbody id="compareTable"><tr><td colspan="6" class="empty-cell">Chưa có dữ liệu thử nghiệm.</td></tr></tbody></table></div></div></section>
+
+    <section class="page" id="page-stats"><div class="page-heading"><div><h2>Thống kê & Đánh giá thực nghiệm</h2><p class="muted">Tổng hợp chỉ số định lượng và so sánh hiệu quả các phương pháp.</p></div><button class="outline-btn" id="runBatchStats">＋ Chạy thử nghiệm</button></div><div class="stats-cards"><div class="panel"><small>Số phép thử</small><strong id="statCount">0</strong></div><div class="panel"><small>PSNR cao nhất</small><strong id="statPsnr">—</strong></div><div class="panel"><small>SSIM cao nhất</small><strong id="statSsim">—</strong></div></div><div class="panel chart-panel"><h3>Biểu đồ PSNR theo phương pháp</h3><canvas id="psnrChart"></canvas></div><div class="panel"><h3>Bảng kết quả thực nghiệm</h3><div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>Tham số</th><th>Độ lệch chuẩn</th><th>Laplacian</th><th>PSNR (dB)</th><th>SSIM</th></tr></thead><tbody id="statsTable"><tr><td colspan="6" class="empty-cell">Chưa có kết quả. Hãy chạy thử nghiệm hàng loạt.</td></tr></tbody></table></div></div><div class="panel"><h3>Nhận xét phương pháp</h3><p id="statsConclusion" class="muted">Nhận xét sẽ được cập nhật sau khi có dữ liệu thử nghiệm.</p></div></section>
+
+    <section class="page" id="page-defense">
+      <div class="page-heading"><div><h2>Minh chứng & Giải thích khoa học</h2><p class="muted">Trang trình bày khi bảo vệ: tiêu chí, công thức, cách đọc số liệu và giới hạn kết luận.</p></div><button class="primary-btn" data-go="home">＋ Chạy thử nghiệm mới</button></div>
+      <div class="panel defense-intro"><span class="status-pill">QUY TRÌNH ĐÁNH GIÁ</span><h3>Nguyên tắc so sánh công bằng</h3><div class="steps"><div>01 <b>Cùng ảnh tham chiếu</b><small>Giữ nguyên ảnh sạch ban đầu</small></div><div>02 <b>Cùng nguồn đầu vào</b><small>Một ảnh nhiễu dùng chung cho mọi bộ lọc trong một lượt chạy</small></div><div>03 <b>Cùng kích thước</b><small>Không thay đổi độ phân giải giữa các thuật toán</small></div><div>04 <b>Cùng tiêu chí</b><small>Tính PSNR, SSIM, STD và Laplacian theo cùng cách</small></div></div><p class="note-box">Khi bật tạo nhiễu, hệ thống tạo một ảnh nhiễu duy nhất rồi đưa chính ảnh đó qua tất cả phương pháp trong cùng lượt thử nghiệm. Vì vậy chênh lệch giữa các hàng chủ yếu đến từ thuật toán và tham số, không phải do mỗi thuật toán nhận một mẫu nhiễu khác nhau.</p></div>
+      <div class="panel"><h3>1. Bộ tiêu chí đánh giá</h3><p class="muted">Các chỉ số được tính trên ảnh kết quả so với ảnh sạch tham chiếu. Không nên dùng riêng một chỉ số để kết luận chất lượng tổng thể.</p><div class="table-wrap"><table class="criteria-table"><thead><tr><th>Chỉ số</th><th>Ý nghĩa / công thức</th><th>Đơn vị & chiều tốt</th><th>Cách giải thích khi bảo vệ</th></tr></thead><tbody>
+      <tr><td><b>PSNR</b></td><td>Đo sai khác theo MSE: PSNR = 10 log₁₀(MAX²/MSE), MAX = 255 với ảnh 8-bit.</td><td>dB · Thường cao hơn là tốt hơn</td><td>PSNR cao nghĩa là sai số bình phương trung bình so với ảnh tham chiếu thấp hơn. Không khẳng định ảnh nhìn đẹp hơn trong mọi trường hợp.</td></tr>
+      <tr><td><b>SSIM</b></td><td>So sánh độ tương đồng về độ sáng, tương phản và cấu trúc giữa hai ảnh.</td><td>Không đơn vị · Gần 1 là tương đồng hơn</td><td>SSIM gần 1 cho thấy cấu trúc đầu ra gần ảnh tham chiếu. Đây là chỉ số tương đồng, không phải phần trăm chất lượng.</td></tr>
+      <tr><td><b>STD (σ)</b></td><td>Độ lệch chuẩn cường độ điểm ảnh xám: σ = √(Σ(I−μ)²/N).</td><td>Mức xám · Không có chiều tốt cố định</td><td>STD cao thể hiện cường độ phân tán mạnh hơn; có thể do chi tiết/độ tương phản hoặc do nhiễu. Phải xem cùng ảnh và chỉ số khác.</td></tr>
+      <tr><td><b>Variance Laplacian</b></td><td>Phương sai của đáp ứng toán tử Laplacian, phản ánh biến thiên cường độ nhanh / độ sắc nét tương đối.</td><td>Giá trị phương sai · Không có chiều tốt cố định</td><td>Giá trị cao thường biểu hiện nhiều biên/chi tiết tần số cao, nhưng nhiễu cũng làm tăng giá trị. Không xếp hạng chất lượng chỉ bằng chỉ số này.</td></tr>
+      </tbody></table></div><div class="note-box"><b>Lưu ý học thuật:</b> PSNR dùng MSE trên các kênh RGB; SSIM được tính trên ảnh xám bằng cửa sổ Gaussian cục bộ 11×11. Ảnh sạch ban đầu là tham chiếu; ảnh có nhiễu là đầu vào cho thuật toán. Nhiễu dùng seed cố định 42 để tái lập kết quả. Nếu không thêm nhiễu, bộ lọc làm thay đổi ảnh gốc và PSNR/SSIM phản ánh mức sai khác do lọc.</div></div>
+      <div class="panel"><h3>2. Công thức và cách đọc kết quả</h3><div class="formula-cards"><div><b>MSE</b><code>MSE = (1 / MN) Σ [I(i,j) − K(i,j)]²</code><small>Sai số bình phương trung bình. MSE càng nhỏ, sai khác điểm ảnh càng ít.</small></div><div><b>PSNR</b><code>PSNR = 10 log₁₀(255² / MSE)</code><small>Đổi sai số sang thang decibel. Tăng 10 dB tương ứng MSE giảm 10 lần.</small></div><div><b>SSIM</b><code>SSIM(x,y) = l(x,y) · c(x,y) · s(x,y)</code><small>Đánh giá độ sáng, tương phản và cấu trúc theo vùng; giá trị gần 1 là tương đồng cao.</small></div></div></div>
+      <div class="panel"><h3>3. So sánh số liệu thực nghiệm</h3><p class="muted">Bảng được cập nhật sau khi chạy “Thử nghiệm hàng loạt” tại Trang chủ. Hãy giữ nguyên ảnh và mức nhiễu khi muốn so sánh lại.</p><div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>Tham số</th><th>PSNR ↑</th><th>SSIM ↑</th><th>STD</th><th>Laplacian</th><th>Nhận xét định lượng</th></tr></thead><tbody id="defenseTable"><tr><td colspan="7" class="empty-cell">Chưa có dữ liệu. Chạy thử nghiệm hàng loạt để tạo minh chứng.</td></tr></tbody></table></div><div id="defenseSummary" class="note-box">Chưa có kết quả để đưa ra kết luận.</div></div>
+      <div class="panel"><h3>4. Ảnh minh chứng cùng điều kiện</h3><p class="muted">Các ảnh dưới đây được tạo trong cùng lượt thử nghiệm. Quan sát vùng biên, chi tiết nhỏ và vùng phẳng để đối chiếu với số liệu.</p><div id="defenseGallery" class="defense-gallery"><div class="empty-cell">Chưa có ảnh kết quả.</div></div></div>
+      <div class="panel"><h3>5. Giải thích bản chất từng thuật toán</h3><div class="algorithm-explain"><article><b>Ideal Low-pass</b><p>Giữ hoàn toàn tần số trong bán kính D₀ và loại bỏ đột ngột tần số bên ngoài. Có thể làm mờ và tạo ringing quanh biên do mặt nạ cắt gắt.</p></article><article><b>Gaussian Low-pass</b><p>Suy giảm tần số cao từ từ theo hàm Gaussian. Chuyển tiếp êm, thường ít ringing hơn Ideal nhưng vẫn làm mờ chi tiết nhỏ.</p></article><article><b>Butterworth Low-pass</b><p>Điều chỉnh độ dốc bằng bậc n. Bậc càng cao thì chuyển tiếp càng gắt, tiến gần đặc tính Ideal; cần cân bằng làm mượt và hiện tượng ringing.</p></article><article><b>Mean Filter</b><p>Lấy trung bình các điểm ảnh trong cửa sổ lân cận. Kernel 5×5 làm mượt mạnh hơn 3×3 nhưng thường mất chi tiết và nhòe biên nhiều hơn.</p></article></div></div>
+      <div class="panel"><h3>6. Mẫu trả lời khi thầy hỏi</h3><div class="qa-list"><details open><summary>Vì sao không thể nói chỉ số nào càng cao cũng càng tốt?</summary><p>PSNR và SSIM đo mức gần ảnh tham chiếu nên thường ưu tiên cao. STD và phương sai Laplacian mô tả phân tán cường độ và biến thiên biên; chúng có thể tăng do nhiễu. Vì vậy phải kết hợp cả bốn chỉ số với ảnh trực quan.</p></details><details><summary>D₀ nhỏ và D₀ lớn khác nhau như thế nào?</summary><p>D₀ nhỏ chỉ giữ vùng tần số thấp hẹp hơn, loại bỏ nhiều thành phần tần số cao nên ảnh mượt hơn nhưng dễ mất biên và chi tiết. D₀ lớn giữ nhiều tần số cao hơn, ảnh gần ảnh đầu vào hơn nhưng cũng có thể giữ lại nhiễu.</p></details><details><summary>Vì sao Mean 5×5 thường khác Mean 3×3?</summary><p>Cửa sổ 5×5 lấy trung bình trên vùng lớn hơn nên làm mượt mạnh hơn. Đổi lại, các biến đổi cục bộ và biên nhỏ bị san bằng nhiều hơn.</p></details><details><summary>Thuật toán nào tốt nhất?</summary><p>Không có thuật toán tốt nhất cho mọi loại ảnh. Nếu ưu tiên khử nhiễu mạnh có thể chấp nhận mất chi tiết; nếu ưu tiên bảo toàn cấu trúc cần xem SSIM, PSNR và vùng biên. Kết luận phải gắn với ảnh, loại nhiễu và mức nhiễu đang thử nghiệm.</p></details></div></div>
+    </section>
+
+    <section class="page" id="page-history"><div class="page-heading"><div><h2>Lịch sử & Báo cáo</h2><p class="muted">Các lần xử lý gần đây được lưu trên máy chủ.</p></div><div class="button-row"><a class="outline-btn" href="/export/csv">↓ Xuất CSV</a><button class="outline-btn" id="refreshHistory">↻ Làm mới</button></div></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Tên ảnh</th><th>Phương pháp</th><th>PSNR</th><th>SSIM</th><th>Thao tác</th></tr></thead><tbody id="historyTable"><tr><td colspan="6" class="empty-cell">Đang tải lịch sử...</td></tr></tbody></table></div></div><div class="panel"><h3>Xuất báo cáo</h3><p class="muted">Có thể xuất CSV để mở bằng Excel. Để tạo bản báo cáo PDF, dùng chức năng In / Save as PDF của trình duyệt.</p><button class="primary-btn" id="printReport">In / Lưu báo cáo PDF</button></div></section>
+
+    <section class="page" id="page-about"><div class="page-heading"><div><h2>Giới thiệu đề tài</h2><p class="muted">Nâng cao chất lượng ảnh bằng lọc trong miền tần số.</p></div></div><div class="panel about-copy"><h3>Mục tiêu</h3><p>Xây dựng ứng dụng minh họa biến đổi Fourier, áp dụng các bộ lọc thông thấp và biến đổi ngược; kết hợp bộ lọc trung bình trong miền không gian để so sánh khả năng làm trơn, bảo toàn biên và chất lượng ảnh.</p><h3>Các thuật toán</h3><ul><li><b>Ideal Low-pass:</b> giữ các tần số nằm trong bán kính cắt D₀, loại bỏ các tần số bên ngoài.</li><li><b>Gaussian Low-pass:</b> suy giảm dần các thành phần tần số cao, hạn chế hiện tượng rung.</li><li><b>Butterworth Low-pass:</b> điều chỉnh độ dốc chuyển tiếp bằng bậc lọc n.</li><li><b>Mean Filter:</b> thay giá trị điểm ảnh bằng trung bình các điểm ảnh trong cửa sổ 3×3 hoặc 5×5.</li></ul><h3>Chỉ số đánh giá</h3><p>PSNR đo sai số bình phương trung bình theo thang dB; SSIM đánh giá độ tương đồng cấu trúc; độ lệch chuẩn mô tả mức phân tán cường độ; phương sai Laplacian thường được dùng như chỉ báo độ sắc nét.</p><div class="note-box">Các chỉ số cần được diễn giải cùng ảnh kết quả. Độ sắc nét cao không luôn đồng nghĩa ảnh tốt hơn vì nhiễu cũng có thể làm tăng chỉ số Laplacian.</div></div></section>
+
+    <footer>ImageLab © 2026 <span>Hệ thống xử lý ảnh số trực tuyến</span><span class="footer-right">Python · Flask · NumPy · OpenCV</span></footer>
+  </main>
+</div>
+<script src="{{ url_for('static',filename='js/app.js') }}"></script>
+</body></html>

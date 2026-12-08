@@ -1,0 +1,144 @@
+[
+  {
+    "id": "057a3dae8d",
+    "time": "05/12/2026 23:37:34",
+    "filename": "CVKETOAN.webp",
+    "method": "gaussian",
+    "d0": 40.0,
+    "order": 2,
+    "kernel": 3,
+    "metrics": {
+      "std": 29.87,
+      "laplacian": 0.966,
+      "psnr": 16.175,
+      "ssim": 0.6895
+    },
+    "image": "/static/results/20654a0ed48a477082fb10dbd43330bd_result.png"
+  },
+  {
+    "id": "3de8cd5483",
+    "time": "05/12/2026 23:32:03",
+    "filename": "flower.png",
+    "method": "gaussian",
+    "d0": 40.0,
+    "order": 6,
+    "kernel": 3,
+    "metrics": {
+      "std": 39.128,
+      "laplacian": 10.533,
+      "psnr": 31.705,
+      "ssim": 0.9508
+    },
+    "image": "/static/results/f3a848edfbff49a4919755034deb5a79_result.png"
+  },
+  {
+    "id": "d8fb348d29",
+    "time": "05/12/2026 23:10:03",
+    "filename": "flower.png",
+    "method": "gaussian",
+    "d0": 40.0,
+    "order": 2,
+    "kernel": 3,
+    "metrics": {
+      "std": 37.747,
+      "laplacian": 11.96,
+      "psnr": 29.564,
+      "ssim": 0.8811
+    },
+    "image": "/static/results/df4a59c27fde4fae9b3b7917bae50b82_result.png"
+  },
+  {
+    "id": "2906f8f0c3",
+    "time": "05/12/2026 23:09:37",
+    "filename": "flower.png",
+    "method": "gaussian",
+    "d0": 40.0,
+    "order": 2,
+    "kernel": 3,
+    "metrics": {
+      "std": 39.424,
+      "laplacian": 10.437,
+      "psnr": 31.808,
+      "ssim": 0.9656
+    },
+    "image": "/static/results/6629aeb6b57943a9a3897744cf49d31f_result.png"
+  },
+  {
+    "id": "0e53a04967",
+    "time": "05/12/2026 22:05:54",
+    "filename": "flower.png",
+    "method": "gaussian",
+    "d0": 40.0,
+    "order": 2,
+    "kernel": 3,
+    "metrics": {
+      "std": 39.424,
+      "laplacian": 10.437,
+      "psnr": 31.808,
+      "ssim": 0.9656
+    },
+    "image": "/static/results/84e9636fa94c42a18a739a6da531200b_result.png"
+  },
+  {
+    "id": "6565621779",
+    "time": "05/12/2026 22:05:48",
+    "filename": "flower.png",
+    "method": "gaussian",
+    "d0": 40.0,
+    "order": 2,
+    "kernel": 3,
+    "metrics": {
+      "std": 39.463,
+      "laplacian": 10.309,
+      "psnr": 32.24,
+      "ssim": 0.9711
+    },
+    "image": "/static/results/31764a34abe44033a205f710514ad071_result.png"
+  },
+  {
+    "id": "1819e7ce38",
+    "time": "05/12/2026 18:23:29",
+    "filename": "city.png",
+    "method": "Thử nghiệm hàng loạt",
+    "d0": "20, 40, 60, 80",
+    "metrics": {
+      "std": 44.578,
+      "laplacian": 1.994,
+      "psnr": 20.717,
+      "ssim": 0.7151
+    },
+    "image": null
+  },
+  {
+    "id": "5084908778",
+    "time": "05/12/2026 18:23:00",
+    "filename": "city.png",
+    "method": "gaussian",
+    "d0": 40.0,
+    "order": 2,
+    "kernel": 3,
+    "metrics": {
+      "std": 45.149,
+      "laplacian": 14.127,
+      "psnr": 23.818,
+      "ssim": 0.7929
+    },
+    "image": "/static/results/2a2a3adc38a04347a37e84386feebb4b_result.png"
+  },
+  {
+    "id": "b61012b9bf",
+    "time": "05/12/2026 18:22:55",
+    "filename": "city.png",
+    "method": "gaussian",
+    "d0": 40.0,
+    "order": 2,
+    "kernel": 3,
+    "metrics": {
+      "std": 47.346,
+      "laplacian": 12.581,
+      "psnr": 24.592,
+      "ssim": 0.8668
+    },
+    "image": "/static/results/5d09308ab8b84699b65d1eb0fdb9c689_result.png"
+  }
+]
