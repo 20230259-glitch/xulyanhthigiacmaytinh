@@ -11,13 +11,13 @@
   <aside class="sidebar">
     <div class="brand"><div class="brand-icon">▧</div><div><b>ImageLab</b><small>Xử lý ảnh số</small></div></div>
     <nav>
-      <button class="nav-item active" data-page="home">⌂ <span>Trang chủ</span></button>
-      <button class="nav-item" data-page="process">⚙ <span>Xử lý ảnh</span></button>
-      <button class="nav-item" data-page="analysis">▥ <span>Phân tích Fourier</span></button>
-      <button class="nav-item" data-page="compare">▣ <span>So sánh kết quả</span></button>
-      <button class="nav-item" data-page="stats">▤ <span>Thống kê & Đánh giá</span></button>
-      <button class="nav-item" data-page="defense">✓ <span>Minh chứng bảo vệ</span></button>
-      <button class="nav-item" data-page="history">◷ <span>Lịch sử & Báo cáo</span></button>
+      <button class="nav-item active" data-page="home"> <span>Trang chủ</span></button>
+      <button class="nav-item" data-page="process"> <span>Xử lý ảnh</span></button>
+      <button class="nav-item" data-page="analysis"> <span>Phân tích Fourier</span></button>
+      <button class="nav-item" data-page="compare"> <span>So sánh kết quả</span></button>
+      <button class="nav-item" data-page="stats"> <span>Thống kê & Đánh giá</span></button>
+      <button class="nav-item" data-page="defense"> <span>Minh chứng bảo vệ</span></button>
+      <button class="nav-item" data-page="history"> <span>Lịch sử & Báo cáo</span></button>
       <button class="nav-item" data-page="about">ⓘ <span>Giới thiệu</span></button>
     </nav>
     <div class="sidebar-note"><span>✦</span><b>Xử lý ảnh thông minh</b><small>Nâng tầm chất lượng hình ảnh</small></div>
@@ -27,8 +27,8 @@
   <main class="main">
     <header class="topbar">
       <div><div class="eyebrow">IMAGE PROCESSING WORKSPACE</div><h1>Nâng cao chất lượng ảnh bằng lọc trong miền tần số</h1>
-      <p>Cài đặt biến đổi Fourier, áp dụng bộ lọc thông thấp và biến đổi ngược; kết hợp lọc trung bình trong miền không gian để so sánh.</p></div>
-      <div class="top-mark">◈</div>
+      
+      <div class="top-mark"></div>
     </header>
 
     <section class="page active" id="page-home">
@@ -122,7 +122,7 @@
       <div class="panel"><h3>3. So sánh số liệu thực nghiệm</h3><p class="muted">Bảng được cập nhật sau khi chạy “Thử nghiệm hàng loạt” tại Trang chủ. Hãy giữ nguyên ảnh và mức nhiễu khi muốn so sánh lại.</p><div class="table-wrap"><table><thead><tr><th>Phương pháp</th><th>Tham số</th><th>PSNR ↑</th><th>SSIM ↑</th><th>STD</th><th>Laplacian</th><th>Nhận xét định lượng</th></tr></thead><tbody id="defenseTable"><tr><td colspan="7" class="empty-cell">Chưa có dữ liệu. Chạy thử nghiệm hàng loạt để tạo minh chứng.</td></tr></tbody></table></div><div id="defenseSummary" class="note-box">Chưa có kết quả để đưa ra kết luận.</div></div>
       <div class="panel"><h3>4. Ảnh minh chứng cùng điều kiện</h3><p class="muted">Các ảnh dưới đây được tạo trong cùng lượt thử nghiệm. Quan sát vùng biên, chi tiết nhỏ và vùng phẳng để đối chiếu với số liệu.</p><div id="defenseGallery" class="defense-gallery"><div class="empty-cell">Chưa có ảnh kết quả.</div></div></div>
       <div class="panel"><h3>5. Giải thích bản chất từng thuật toán</h3><div class="algorithm-explain"><article><b>Ideal Low-pass</b><p>Giữ hoàn toàn tần số trong bán kính D₀ và loại bỏ đột ngột tần số bên ngoài. Có thể làm mờ và tạo ringing quanh biên do mặt nạ cắt gắt.</p></article><article><b>Gaussian Low-pass</b><p>Suy giảm tần số cao từ từ theo hàm Gaussian. Chuyển tiếp êm, thường ít ringing hơn Ideal nhưng vẫn làm mờ chi tiết nhỏ.</p></article><article><b>Butterworth Low-pass</b><p>Điều chỉnh độ dốc bằng bậc n. Bậc càng cao thì chuyển tiếp càng gắt, tiến gần đặc tính Ideal; cần cân bằng làm mượt và hiện tượng ringing.</p></article><article><b>Mean Filter</b><p>Lấy trung bình các điểm ảnh trong cửa sổ lân cận. Kernel 5×5 làm mượt mạnh hơn 3×3 nhưng thường mất chi tiết và nhòe biên nhiều hơn.</p></article></div></div>
-      <div class="panel"><h3>6. Mẫu trả lời khi thầy hỏi</h3><div class="qa-list"><details open><summary>Vì sao không thể nói chỉ số nào càng cao cũng càng tốt?</summary><p>PSNR và SSIM đo mức gần ảnh tham chiếu nên thường ưu tiên cao. STD và phương sai Laplacian mô tả phân tán cường độ và biến thiên biên; chúng có thể tăng do nhiễu. Vì vậy phải kết hợp cả bốn chỉ số với ảnh trực quan.</p></details><details><summary>D₀ nhỏ và D₀ lớn khác nhau như thế nào?</summary><p>D₀ nhỏ chỉ giữ vùng tần số thấp hẹp hơn, loại bỏ nhiều thành phần tần số cao nên ảnh mượt hơn nhưng dễ mất biên và chi tiết. D₀ lớn giữ nhiều tần số cao hơn, ảnh gần ảnh đầu vào hơn nhưng cũng có thể giữ lại nhiễu.</p></details><details><summary>Vì sao Mean 5×5 thường khác Mean 3×3?</summary><p>Cửa sổ 5×5 lấy trung bình trên vùng lớn hơn nên làm mượt mạnh hơn. Đổi lại, các biến đổi cục bộ và biên nhỏ bị san bằng nhiều hơn.</p></details><details><summary>Thuật toán nào tốt nhất?</summary><p>Không có thuật toán tốt nhất cho mọi loại ảnh. Nếu ưu tiên khử nhiễu mạnh có thể chấp nhận mất chi tiết; nếu ưu tiên bảo toàn cấu trúc cần xem SSIM, PSNR và vùng biên. Kết luận phải gắn với ảnh, loại nhiễu và mức nhiễu đang thử nghiệm.</p></details></div></div>
+      <div class="panel"><h3>6. Mẫu trả lời câu hỏi</h3><div class="qa-list"><details open><summary>Vì sao không thể nói chỉ số nào càng cao cũng càng tốt?</summary><p>PSNR và SSIM đo mức gần ảnh tham chiếu nên thường ưu tiên cao. STD và phương sai Laplacian mô tả phân tán cường độ và biến thiên biên; chúng có thể tăng do nhiễu. Vì vậy phải kết hợp cả bốn chỉ số với ảnh trực quan.</p></details><details><summary>D₀ nhỏ và D₀ lớn khác nhau như thế nào?</summary><p>D₀ nhỏ chỉ giữ vùng tần số thấp hẹp hơn, loại bỏ nhiều thành phần tần số cao nên ảnh mượt hơn nhưng dễ mất biên và chi tiết. D₀ lớn giữ nhiều tần số cao hơn, ảnh gần ảnh đầu vào hơn nhưng cũng có thể giữ lại nhiễu.</p></details><details><summary>Vì sao Mean 5×5 thường khác Mean 3×3?</summary><p>Cửa sổ 5×5 lấy trung bình trên vùng lớn hơn nên làm mượt mạnh hơn. Đổi lại, các biến đổi cục bộ và biên nhỏ bị san bằng nhiều hơn.</p></details><details><summary>Thuật toán nào tốt nhất?</summary><p>Không có thuật toán tốt nhất cho mọi loại ảnh. Nếu ưu tiên khử nhiễu mạnh có thể chấp nhận mất chi tiết; nếu ưu tiên bảo toàn cấu trúc cần xem SSIM, PSNR và vùng biên. Kết luận phải gắn với ảnh, loại nhiễu và mức nhiễu đang thử nghiệm.</p></details></div></div>
     </section>
 
     <section class="page" id="page-history"><div class="page-heading"><div><h2>Lịch sử & Báo cáo</h2><p class="muted">Các lần xử lý gần đây được lưu trên máy chủ.</p></div><div class="button-row"><a class="outline-btn" href="/export/csv">↓ Xuất CSV</a><button class="outline-btn" id="refreshHistory">↻ Làm mới</button></div></div><div class="panel"><div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Tên ảnh</th><th>Phương pháp</th><th>PSNR</th><th>SSIM</th><th>Thao tác</th></tr></thead><tbody id="historyTable"><tr><td colspan="6" class="empty-cell">Đang tải lịch sử...</td></tr></tbody></table></div></div><div class="panel"><h3>Xuất báo cáo</h3><p class="muted">Có thể xuất CSV để mở bằng Excel. Để tạo bản báo cáo PDF, dùng chức năng In / Save as PDF của trình duyệt.</p><button class="primary-btn" id="printReport">In / Lưu báo cáo PDF</button></div></section>
